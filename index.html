@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eu te amo infinito</title>
+    <style>
+body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+.linha {
+    position: absolute;
+    left: 50%;
+    font-size: 50px;
+    font-weight: bold;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+.coracao {
+    position: absolute;
+    bottom: -50px;
+    color: red;
+    animation: subir linear forwards;
+  }
+
+@keyframes subir {
+    to {
+      transform: translateY(-120vh);
+      opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<script>
+  function criarLinha() {
+    const linha = document.createElement("div");
+    linha.className = "linha";
+    linha.innerText = "EU TE AMO ❤️";
+
+    const largura = window.innerWidth;
+    const altura = window.innerHeight;
+
+    // posição inicial embaixo
+    linha.style.top = altura + "px";
+
+    // animação
+    const duracao = 4 + Math.random() * 3; // 4–7s
+    linha.style.animation = `subir ${duracao}s linear`;
+    
+    document.body.appendChild(linha);
+
+    setTimeout(() => linha.remove(), duracao * 1000);
+}
+
+function criarCoracao() {
+    const coracao = document.createElement("div");
+    coracao.className = "coracao";
+    coracao.innerText = "❤️";
+
+    const largura = window.innerWidth;
+    const altura = window.innerHeight;
+
+    // posição aleatória
+    coracao.style.left = Math.random() * largura + "px";
+
+    // animação
+    const duracao = 3 + Math.random() * 3; // 3–6s
+    coracao.style.animationDuration = duracao + "s";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => coracao.remove(), duracao * 1000);
+}
+
+  // cria eu te amo infinito
+  setInterval(criarLinha, 400);
+
+  // cria corações infinito
+  setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>
